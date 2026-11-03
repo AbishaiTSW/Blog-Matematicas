@@ -1,177 +1,207 @@
+<!-- Define el tipo de documento y la versión de HTML utilizada (HTML5) -->
 <!DOCTYPE html>
+<!-- Etiqueta raíz que envuelve todo el documento, estableciendo el idioma en español (es) -->
 <html lang="es">
 <head>
+    <!-- Define la codificación de caracteres como UTF-8 para admitir tildes, eñes y caracteres especiales -->
     <meta charset="UTF-8">
+    <!-- Configura la ventana gráfica (viewport) para que la página sea responsiva y se adapte a dispositivos móviles -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la página que aparece en la pestaña del navegador -->
     <title>Blog Matemático Interactivo</title>
+    <!-- Etiqueta para incluir estilos CSS internos y dar diseño a la página -->
     <style>
+        /* Estilos generales aplicados al cuerpo (body) de la página */
         body {
-            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif, Arial;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            background-color: #FCE85D; 
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif, Arial; /* Tipografía predeterminada con alternativas */
+            margin: 0; /* Elimina los márgenes predeterminados del navegador */
+            padding: 20px; /* Agrega un espacio interno de relleno alrededor del cuerpo */
+            min-height: 100vh; /* Asegura que ocupe al menos toda la altura de la pantalla */
+            background-color: #FCE85D; /* Color de fondo amarillo brillante */
         }
 
+        /* Estilos para el contenedor principal que centra y limita el ancho del contenido */
         .contenedor-principal {
-            max-width: 800px;
-            margin: 0 auto;
+            max-width: 800px; /* Ancho máximo de 800 píxeles */
+            margin: 0 auto; /* Centra horizontalmente el contenedor en la pantalla */
         }
 
-        
+        /* Estilos para la tarjeta del encabezado */
         .header-tarjeta {
-            background-color: rgba(255, 253, 247, 0.95); /* Blanco crema */
-            backdrop-filter: blur(6px);
-            border: 3px solid #8B4513; /* Marrón cálido */
-            border-radius: 16px;
-            padding: 15px;
-            margin-bottom: 25px;
-            box-shadow: 0 6px 15px rgba(139, 69, 19, 0.2);
+            background-color: rgba(255, 253, 247, 0.95); /* Color de fondo blanco crema semitransparente */
+            backdrop-filter: blur(6px); /* Efecto de desenfoque en el fondo detrás de la tarjeta */
+            border: 3px solid #8B4513; /* Borde sólido de color marrón cálido */
+            border-radius: 16px; /* Esquinas redondeadas de la tarjeta */
+            padding: 15px; /* Espaciado interno */
+            margin-bottom: 25px; /* Margen inferior para separarlo del contenido siguiente */
+            box-shadow: 0 6px 15px rgba(139, 69, 19, 0.2); /* Sombra difuminada alrededor de la tarjeta */
         }
 
+        /* Estilos para el título principal (h1) */
         h1 {
-            color: #5C2C16; /* Café chocolate profundo */
-            cursor: pointer;
-            margin: 0;
-            font-size: 28px;
-            text-shadow: 1px 1px 0px #e6ccb2;
-            text-align: center;
+            color: #5C2C16; /* Color de texto café chocolate profundo */
+            cursor: pointer; /* Cambia el cursor a una mano al pasar por encima */
+            margin: 0; /* Elimina los márgenes por defecto */
+            font-size: 28px; /* Tamaño de fuente grande */
+            text-shadow: 1px 1px 0px #e6ccb2; /* Sombra sutil en el texto */
+            text-align: center; /* Centra el texto del título */
         }
 
+        /* Efecto al pasar el ratón (hover) sobre el título principal */
         h1:hover {
-            color: #8B4513;
+            color: #8B4513; /* Cambia a un tono de marrón más claro al pasar el mouse */
         }
 
+        /* Estilos para los subtítulos (h2) con la clase .subtitulo */
         .subtitulo {
             font-size: 20px;
             color: #4A2511; /* Café oscuro */
             margin-top: 30px;
             margin-bottom: 15px;
-            border-bottom: 2px dashed #A0522D; /* café */
+            border-bottom: 2px dashed #A0522D; /* Línea inferior punteada de color café */
             padding-bottom: 6px;
-            font-weight: bold;
+            font-weight: bold; /* Texto en negrita */
             text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
         }
 
+        /* Estilos generales para los párrafos (p) */
         p {
             font-size: 15px;
-            color: #3D2314;
+            color: #3D2314; /* Tono marrón oscuro para el texto */
         }
 
-        /* Lista de entradas de blog */
+        /* Estilos para la lista donde se mostrarán las entradas del blog */
         #lista-entradas {
-            list-style: none;
+            list-style: none; /* Elimina los puntos o viñetas predeterminados de la lista */
             padding: 0;
             margin: 0;
         }
 
+        /* Estilos para cada elemento individual (li) dentro de la lista de entradas */
         #lista-entradas li {
-            background-color: #ffffff;
-            border: 2px solid #D2B48C; /* Marrón claro */
-            border-left: 8px solid #8B4513; /* marrón saddle brown */
-            border-radius: 12px;
+            background-color: #ffffff; /* Fondo blanco para cada entrada */
+            border: 2px solid #D2B48C; /* Borde marrón claro */
+            border-left: 8px solid #8B4513; /* Borde izquierdo más grueso y oscuro (saddle brown) */
+            border-radius: 12px; /* Esquinas redondeadas */
             padding: 18px;
-            margin-bottom: 15px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.15);
+            margin-bottom: 15px; /* Separación entre cada entrada */
+            transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transición suave para animaciones */
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.15); /* Sombra ligera */
         }
 
+        /* Efecto al pasar el cursor sobre las entradas de la lista */
         #lista-entradas li:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 6px 18px rgba(139, 69, 19, 0.25);
+            transform: translateY(-3px) scale(1.01); /* Eleva ligeramente la tarjeta y la agranda un 1% */
+            box-shadow: 0 6px 18px rgba(139, 69, 19, 0.25); /* Incrementa la sombra */
             border-color: #8B4513;
         }
 
+        /* Estilos para los enlaces dentro de las entradas del blog */
         #lista-entradas a {
-            color: #5C2C16; /* Café para los enlaces */
-            text-decoration: none;
+            color: #5C2C16; /* Color café para el texto del enlace */
+            text-decoration: none; /* Elimina el subrayado predeterminado */
             font-size: 18px;
             font-weight: bold;
         }
 
+        /* Efecto al pasar el cursor sobre los enlaces */
         #lista-entradas a:hover {
             color: #A0522D;
-            text-decoration: underline;
+            text-decoration: underline; /* Muestra subrayado al pasar el ratón */
         }
 
+        /* Estilos para la etiqueta de fecha de cada post */
         .fecha-post {
             font-size: 12px;
             color: #7B3F00; /* Café canela */
             font-weight: bold;
             margin-left: 8px;
-            background-color: #F5E6D3; /* Fondo crema suave */
+            background-color: #F5E6D3; /* Fondo crema suave tipo etiqueta */
             padding: 2px 6px;
             border-radius: 6px;
         }
 
+        /* Estilos para el resumen o fragmento de la publicación */
         .resumen-post {
             margin: 8px 0 0 0;
             background-color: transparent;
             padding: 0;
             font-size: 14px;
-            color: #555555; /* Gris neutro */
+            color: #555555; /* Color gris neutro para el texto secundario */
         }
 
-        /* Sección de conceptos rápidos */
+        /* Estilos para la sección de conceptos rápidos */
         #conceptos {
             list-style: none;
-            background-color: rgba(253, 248, 240, 0.95); /* Crema beige */
-            border: 2px dashed #A0522D;
+            background-color: rgba(253, 248, 240, 0.95); /* Fondo crema beige */
+            border: 2px dashed #A0522D; /* Borde punteado */
             border-radius: 12px;
             padding: 15px 20px;
             box-shadow: 0 4px 12px rgba(160, 82, 45, 0.15);
         }
 
+        /* Estilos para cada concepto individual dentro de la lista */
         #conceptos li {
             color: #4A2511;
             font-weight: 500;
             padding: 8px 10px;
             margin-bottom: 5px;
             border-radius: 6px;
-            cursor: pointer;
+            cursor: pointer; /* Cambia el cursor a mano para indicar interactividad */
             transition: background 0.2s;
         }
 
+        /* Efecto al pasar el cursor sobre los conceptos rápidos */
         #conceptos li:hover {
-            background-color: #EFE0CD; /* Suave café claro */
+            background-color: #EFE0CD; /* Cambia el fondo a un tono café claro suave */
         }
 
+        /* Clase de utilidad para resaltar elementos visualmente */
         .resaltado {
-            background-color: #8B4513 !important;
-            color: #ffffff !important;
+            background-color: #8B4513 !important; /* Fuerza un fondo marrón oscuro */
+            color: #ffffff !important; /* Fuerza un texto blanco */
             font-weight: bold;
         }
 
+        /* Clase de utilidad para ocultar elementos de la interfaz */
         .oculto {
-            display: none;
+            display: none; /* Oculta completamente el elemento usando flex/block */
         }
 
+        /* Clase de utilidad para cambiar el color de texto dinámicamente */
         .cambio-color {
-            color: #A0522D !important;
+            color: #A0522D !important; /* Fuerza un cambio de color en el texto */
         }
     </style>
 </head>
 <body>
 
+    <!-- Contenedor principal que envuelve todos los bloques de contenido de la página -->
     <div class="contenedor-principal">
         
-        <!-- Título principal -->
+        <!-- Tarjeta contenedora del encabezado o título superior -->
         <div class="header-tarjeta">
+            <!-- Título principal con un identificador único y un evento que ejecuta una función JavaScript al hacer clic -->
             <h1 id="titulo" onclick="cambiarColorTitulo()">Productos Notables 📎</h1>
         </div>
 
+        <!-- Subtítulo de sección -->
         <h2 class="subtitulo">Entradas del Blog</h2>
         
-        <!-- Aquí JavaScript inyectará las entradas desde posts.js -->
+        <!-- Lista desordenada vacía donde JavaScript inyectará dinámicamente las entradas obtenidas de posts.js -->
         <ul id="lista-entradas"></ul>
 
+        <!-- Subtítulo de la sección de conceptos -->
         <h2 class="subtitulo">Recursos y Conceptos Básicos</h2>
 
+        <!-- Párrafo interactivo que al hacer clic ejecuta la función para mostrar u ocultar la lista de conceptos -->
         <p onclick="alternarLista('conceptos')" style="cursor: pointer; font-weight: bold; color: #4A2511;">
             📎 Conceptos Rápidos (Haz clic para mostrar u ocultar)
         </p>
 
+        <!-- Lista de conceptos configurada inicialmente con la clase 'oculto' para no mostrarse por defecto -->
         <ul id="conceptos" class="interactivo oculto">
+            <!-- Cada elemento de la lista ejecuta una función para resaltarse de forma individual al hacer clic -->
             <li onclick="resaltarElemento(this)">Álgebra: Manipulación de símbolos y ecuaciones.</li>
             <li onclick="resaltarElemento(this)">Geometría: Estudio de las propiedades de figuras y espacios.</li>
             <li onclick="resaltarElemento(this)">Cálculo: Análisis del cambio y del movimiento.</li>
@@ -180,40 +210,49 @@
 
     </div>
 
-    <!-- Archivo de configuración que contiene el arreglo de entradas -->
+    <!-- Importa un archivo JavaScript externo (posts.js) que contiene los datos o el arreglo de publicaciones -->
     <script src="posts.js"></script>
 
+    <!-- Bloque de código JavaScript embebido para dar interactividad a la página -->
     <script>
-        // Cargar dinámicamente las entradas definidas en posts.js
+        // Obtiene la referencia del elemento HTML de la lista de entradas mediante su ID
         const contenedorLista = document.getElementById('lista-entradas');
 
+        // Verifica si la variable 'publicaciones' (proveniente de posts.js) existe y contiene elementos
         if (typeof publicaciones !== 'undefined' && publicaciones.length > 0) {
+            // Recorre cada elemento (post) dentro del arreglo de publicaciones
             publicaciones.forEach(post => {
+                // Crea dinámicamente un elemento de lista (li) por cada post
                 const li = document.createElement('li');
+                // Rellena el contenido HTML interno del elemento 'li' usando plantillas de texto (template literals)
                 li.innerHTML = `
                     <a href="entrada.html?id=${post.id}">${post.titulo}</a>
                     <span class="fecha-post">${post.fecha}</span>
                     <p class="resumen-post">${post.resumen}</p>
                 `;
+                // Inserta el nuevo elemento 'li' dentro de la lista principal en el DOM
                 contenedorLista.appendChild(li);
             });
         } else {
+            // Si no hay publicaciones disponibles, muestra un mensaje alternativo dentro de la lista
             contenedorLista.innerHTML = '<li>No hay entradas publicadas aún.</li>';
         }
 
-        // Funciones de interacción rápida
+        // Función para alternar la clase de cambio de color en el título principal
         function cambiarColorTitulo() {
             var titulo = document.getElementById('titulo');
-            titulo.classList.toggle('cambio-color');
+            titulo.classList.toggle('cambio-color'); // Agrega o quita la clase CSS según su estado actual
         }
 
+        // Función para alternar la visibilidad de cualquier elemento basándose en su ID
         function alternarLista(id) {
             var lista = document.getElementById(id);
-            lista.classList.toggle('oculto');
+            lista.classList.toggle('oculto'); // Agrega o quita la clase 'oculto' para mostrar u ocultar el bloque
         }
 
+        // Función para alternar el estilo de resaltado en un elemento de lista específico (pasando 'this')
         function resaltarElemento(elemento) {
-            elemento.classList.toggle('resaltado');
+            elemento.classList.toggle('resaltado'); // Agrega o quita la clase 'resaltado' al elemento clickeado
         }
     </script>
 </body>

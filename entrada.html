@@ -1,59 +1,89 @@
+<!-- Define el tipo de documento y la versión de HTML utilizada (HTML5) -->
 <!DOCTYPE html>
+<!-- Etiqueta raíz del documento HTML, con el idioma configurado en español (es) -->
 <html lang="es">
 <head>
+    <!-- Establece la codificación de caracteres en UTF-8 para admitir tildes y caracteres especiales -->
     <meta charset="UTF-8">
+    <!-- Configura la ventana gráfica (viewport) para que la página sea responsiva y se adapte a dispositivos móviles -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título inicial de la pestaña del navegador (que luego se actualiza de forma dinámica con JavaScript) -->
     <title id="titulo-pagina">Cargando... - Blog Matemático</title>
+    <!-- Estilos CSS internos para dar formato a la página de la entrada -->
     <style>
+        /* Estilos generales aplicados al cuerpo (body) de la página */
         body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
-            color: #222;
+            font-family: Arial, sans-serif; /* Tipografía limpia y legible */
+            max-width: 700px; /* Ancho máximo para una lectura cómoda */
+            margin: 20px auto; /* Centra el contenedor horizontalmente */
+            padding: 10px; /* Espaciado interior */
+            color: #222; /* Color de texto oscuro*/
         }
+        /* Estilos para el encabezado de la entrada */
         header {
-            border-bottom: 2px solid #8B4513;
+            border-bottom: 2px solid #8B4513; /* Línea divisoria inferior de color marrón */
             padding-bottom: 10px;
             margin-bottom: 20px;
         }
+        /* Estilos para el enlace de navegación para regresar al índice */
         .volver {
-            color: #FCE85D;
-            text-decoration: none;
+            color: #FCE85D; /* Color amarillo */
+            text-decoration: none; /* Elimina el subrayado predeterminado */
             font-weight: bold;
         }
     </style>
 </head>
 <body>
 
+    <!-- Encabezado que contiene la navegación-->
     <header>
+        <!-- Enlace que redirige al usuario de vuelta a la página principal (índice) -->
         <a href="index.html" class="volver">← Volver al índice</a>
+        <!-- Título principal de la entrada (se llenará dinámicamente con JavaScript) -->
         <h1 id="titulo-entrada">Cargando título...</h1>
+        <!-- Etiqueta pequeña para mostrar la fecha de publicación -->
         <small id="fecha-entrada"></small>
     </header>
 
+    <!-- Contenedor principal donde se inyectará el contenido específico de cada artículo -->
     <main id="contenido-entrada">
         <p>Cargando contenido...</p>
     </main>
 
+    <!-- Importa el archivo de configuración con el listado y publicaciones -->
     <script src="posts.js"></script>
+    
+    <!-- Bloque de código JavaScript para leer la URL, buscar la entrada correspondiente y cargarla dinámicamente -->
     <script>
+        // Captura los parámetros de la URL actual (ej. ?id=1)
         const params = new URLSearchParams(window.location.search);
+        // Obtiene el valor específico del parámetro 'id'
         const postId = params.get('id');
+        // Busca dentro del arreglo 'publicaciones' (de posts.js) el objeto que coincida con el ID
         const postInfo = publicaciones.find(p => p.id === postId);
+        // Obtiene la referencia del elemento contenedor donde se mostrará el contenido
         const contenedor = document.getElementById('contenido-entrada');
 
+        // Evalúa si se encontró la información del post correspondiente
         if (postInfo) {
+            // Actualiza el título de la pestaña del navegador combinando el título del post y el nombre del blog
             document.getElementById('titulo-pagina').textContent = postInfo.titulo + " - Blog Matemático";
+            // Rellena el elemento h1 con el título real de la entrada
             document.getElementById('titulo-entrada').textContent = postInfo.titulo;
+            // Muestra la fecha de publicación formateada en la etiqueta small
             document.getElementById('fecha-entrada').textContent = "Publicado el: " + postInfo.fecha;
 
+            // Crea dinámicamente un elemento script para cargar el archivo JS específico de esta entrada
             const script = document.createElement('script');
             script.src = postInfo.archivo;
+            // Una vez cargado el archivo del post, inyecta su contenido HTML en el contenedor principal
             script.onload = () => { contenedor.innerHTML = contenidoEntrada; };
+            // Si ocurre un error al cargar el archivo de contenido, muestra un mensaje de error
             script.onerror = () => { contenedor.innerHTML = "<p>Error al cargar el contenido de la entrada.</p>"; };
+            // Inserta el nuevo script de forma dinámica en el documento (body) para ejecutarlo
             document.body.appendChild(script);
         } else {
+            // Si el ID no existe o no se encuentra, muestra un mensaje indicando que la entrada no fue hallada
             contenedor.innerHTML = "<p>Entrada no encontrada.</p>";
         }
     </script>

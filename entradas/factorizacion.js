@@ -1,3 +1,4 @@
+/*variable HTMML */
 const contenidoEntrada = `
     <h2 style="color: #5C2C16;">Guía Completa de Factorización I</h2>
     <p>La factorización es el proceso inverso a la multiplicación algebraica. En lugar de desarrollar paréntesis, buscamos descomponer una expresión en factores más simples que, al multiplicarse entre sí, regresen a la original.</p>
