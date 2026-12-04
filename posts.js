@@ -47,5 +47,33 @@ const publicaciones = [
     archivo: "entradas/ecuaciones-primer-grado.js",
     fecha: "2026-10-29",
     resumen: "Conceptos y métodos para resolver ecuaciones de primer grado."
-  }
-];
+  },
+  {
+  id: "operaciones-con-matrices",
+  titulo: "Operaciones con matrices",
+  archivo: "entradas/operaciones-con-matrices.js",
+  fecha: "2026-12-03",
+  resumen: "Sumas, restas, producto de matrices, determinantes e inversas por cofactores."
+},
+{
+  id: "sarrus-y-cofactores",
+  titulo: "Determinantes: Sarrus y cofactores",
+  archivo: "entradas/sarrus-y-cofactores.js",
+  fecha: "2026-12-03",
+  resumen: "Determinantes 3×3 por Sarrus y 5×5 por cofactores."
+},
+{
+  id: "sistemas-gauss-y-gauss-jordan",
+  titulo: "Sistemas por Gauss y Gauss-Jordan",
+  archivo: "entradas/sistemas-gauss-y-gauss-jordan.js",
+  fecha: "2026-12-03",
+  resumen: "Ejercicios 37 al 52 con matriz aumentada y operaciones entre filas."
+},
+{
+  id: "metodos-de-solucion",
+  titulo: "Regla de Cramer y ecuaciones matriciales",
+  archivo: "entradas/metodos-de-solucion.js",
+  fecha: "2026-12-03",
+  resumen: "Ejercicios 53 al 68: Cramer y matriz inversa."
+},
+]
